@@ -95,13 +95,14 @@ def achar_ffmpeg():
 def pasta_modelo(modelo):
     """Usa o modelo ja baixado, esteja onde estiver; o que faltar vai para o D: (o C: do Paulo e cheio)."""
     ia = os.path.join("D:" + os.sep, "PauloStems_IA")
-    cand = [os.environ.get("AUDIO_SEPARATOR_MODEL_DIR", ""), os.path.join(ia, "modelos"), os.path.join(ia, "models"),
+    cand = [os.environ.get("AUDIO_SEPARATOR_MODEL_DIR", ""), os.path.join(ia, "modelos_naipes"), os.path.join(ia, "modelos"),
             os.path.join(AQUI, "modelos"), os.path.join(AQUI, "models"), "D:\\tmp\\audio-separator-models",
             "C:\\tmp\\audio-separator-models", "/tmp/audio-separator-models"]
     if os.path.isdir(ia):
         cand += [d for d in glob.glob(os.path.join(ia, "*")) + glob.glob(os.path.join(ia, "*", "*")) if os.path.isdir(d)]
     for c in cand:
         if c and os.path.isfile(os.path.join(c, modelo)): return c
+    # pasta propria: se fosse em "modelos", os outros botoes passariam a procurar tudo la e baixariam de novo
     d = cand[0] or (cand[1] if os.name == "nt" and os.path.isdir("D:" + os.sep) else cand[3])
     os.makedirs(d, exist_ok=True)
     return d
